@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'tasks',
+    'storages',
 ]
 
 MIDDLEWARE = [
@@ -73,10 +74,23 @@ WSGI_APPLICATION = 'TaskManager.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'database-1',
+        'DATABASE': 'postgres',
+        'USER': 'postgres',
+        'PASSWORD': 'Aws_12345',
+        'HOST': 'database-1.c5se6sg0oxmq.ap-south-2.rds.amazonaws.com',
+        'PORT': 5432,
+        
     }
 }
 
@@ -120,3 +134,14 @@ STATIC_URL = 'static/'
 LOGIN_REDIRECT_URL = '/dashboard/'  # After login → dashboard
 LOGOUT_REDIRECT_URL = '/'           # After logout → home
 LOGIN_URL = '/accounts/login/'      # Where to send unauth users
+
+
+# Default primary key field type 
+# STORAGES = {
+#     "default": {
+#         "BACKEND": "storages.backends.s3.S3Storage",
+#         "OPTIONS": {
+          
+#         },
+#     },
+# }

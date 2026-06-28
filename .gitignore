@@ -1,15 +1,18 @@
-env
+env/
+venv/
 *.db
 *.sqlite3
 .env
-pycache
-__pycache__
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.pyo
 
-staticfiles
-mediafiles
+staticfiles/
+mediafiles/
 *.jpg
 *.jpeg
 *.png
 *.gif
 *.svg
-migrations/

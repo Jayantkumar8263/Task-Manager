@@ -15,6 +15,11 @@
             <a href="{% url 'register' %}">Register</a>
         {% endif %}
     </nav>
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
     {% block content %}{% endblock %}
 </body>
 </html>

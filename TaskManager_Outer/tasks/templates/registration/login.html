@@ -2,9 +2,7 @@
 {% block content %}
 <h2>Login</h2>
 <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Login</button>
+    {% include "includes/_form.html" with submit_label="Login" %}
     <input type="hidden" name="next" value="{% url 'dashboard' %}">
 </form>
 <p><a href="{% url 'register' %}">Register</a> | <a href="{% url 'home' %}">Home</a></p>

@@ -2,12 +2,6 @@
 {% block content %}
 <h1>Your Tasks ({{ user.username }})</h1>
 
-{% if messages %}
-    {% for message in messages %}
-        <p style="color: green;">{{ message }}</p>
-    {% endfor %}
-{% endif %}
-
 <form method="post">
     {% csrf_token %}
     <input type="text" name="title" placeholder="Add new task..." required style="width:300px;">

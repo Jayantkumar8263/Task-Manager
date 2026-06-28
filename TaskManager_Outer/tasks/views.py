@@ -1,10 +1,11 @@
-from django.shortcuts import get_object_or_404, render, redirect
+from django.shortcuts import render, redirect
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib import messages
+
 from .forms import UserCreationform
 from .models import Task
-from django.contrib import messages
+from .utils import task_action
 
 # Home page
 def home(request): 
@@ -23,20 +24,17 @@ def dashboard(request):
     return render(request, 'dashboard.html', {'tasks': tasks})
 
 # Toggle task
-@login_required
-def toggle_task(request, task_id):
-    task = get_object_or_404(Task, id=task_id, user=request.user)
+@task_action
+def toggle_task(request, task):
     task.completed = not task.completed
     task.save()
-    return redirect('dashboard')
 
-# Delete task 
-@login_required
-def delete_task(request, task_id):
-    task = get_object_or_404(Task, id=task_id, user=request.user)
+
+# Delete task
+@task_action
+def delete_task(request, task):
     task.delete()
     messages.success(request, "Task Deleted")
-    return redirect('dashboard')
 
 # Register new user
 def register(request):
